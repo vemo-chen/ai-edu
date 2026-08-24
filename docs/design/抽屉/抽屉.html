@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Happy Campus - Student Details</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary": "#006780",
+                    "on-secondary": "#ffffff",
+                    "primary-container": "#1a5fb4",
+                    "on-surface-variant": "#424752",
+                    "on-primary-fixed-variant": "#00458d",
+                    "surface-container-high": "#e9e9dd",
+                    "surface": "#fbfaee",
+                    "on-error-container": "#93000a",
+                    "tertiary-fixed": "#ffdf9b",
+                    "on-secondary-fixed": "#001f28",
+                    "inverse-surface": "#303129",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-container": "#005c72",
+                    "on-primary-container": "#cbdcff",
+                    "on-background": "#1b1c15",
+                    "error-container": "#ffdad6",
+                    "surface-container-highest": "#e4e3d7",
+                    "inverse-primary": "#aac7ff",
+                    "surface-container-low": "#f5f4e8",
+                    "on-primary": "#ffffff",
+                    "background": "#fbfaee",
+                    "tertiary-container": "#7a5b00",
+                    "outline": "#727783",
+                    "primary": "#004790",
+                    "tertiary": "#5c4400",
+                    "secondary-fixed-dim": "#5bd5fc",
+                    "primary-fixed": "#d6e3ff",
+                    "on-surface": "#1b1c15",
+                    "on-error": "#ffffff",
+                    "tertiary-fixed-dim": "#edc157",
+                    "error": "#ba1a1a",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary-container": "#ffd679",
+                    "surface-variant": "#e4e3d7",
+                    "surface-tint": "#175db2",
+                    "secondary-container": "#5ed8ff",
+                    "inverse-on-surface": "#f2f1e5",
+                    "on-tertiary-fixed-variant": "#5b4300",
+                    "surface-container": "#efeee3",
+                    "on-secondary-fixed-variant": "#004e61",
+                    "on-primary-fixed": "#001b3e",
+                    "surface-bright": "#fbfaee",
+                    "outline-variant": "#c2c6d4",
+                    "primary-fixed-dim": "#aac7ff",
+                    "on-tertiary-fixed": "#251a00",
+                    "surface-dim": "#dbdbcf",
+                    "secondary-fixed": "#b7eaff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter": "24px",
+                    "xs": "4px",
+                    "sm": "12px",
+                    "lg": "48px",
+                    "md": "24px",
+                    "margin": "32px",
+                    "base": "8px",
+                    "xl": "80px"
+            },
+            "fontFamily": {
+                    "body-md": [
+                            "Plus Jakarta Sans"
+                    ],
+                    "headline-lg": [
+                            "Plus Jakarta Sans"
+                    ],
+                    "label-bold": [
+                            "Plus Jakarta Sans"
+                    ],
+                    "headline-xl": [
+                            "Plus Jakarta Sans"
+                    ],
+                    "headline-lg-mobile": [
+                            "Plus Jakarta Sans"
+                    ],
+                    "body-lg": [
+                            "Plus Jakarta Sans"
+                    ]
+            },
+            "fontSize": {
+                    "body-md": [
+                            "16px",
+                            {
+                                    "lineHeight": "24px",
+                                    "fontWeight": "500"
+                            }
+                    ],
+                    "headline-lg": [
+                            "32px",
+                            {
+                                    "lineHeight": "40px",
+                                    "letterSpacing": "-0.01em",
+                                    "fontWeight": "800"
+                            }
+                    ],
+                    "label-bold": [
+                            "14px",
+                            {
+                                    "lineHeight": "20px",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "headline-xl": [
+                            "48px",
+                            {
+                                    "lineHeight": "56px",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "800"
+                            }
+                    ],
+                    "headline-lg-mobile": [
+                            "24px",
+                            {
+                                    "lineHeight": "32px",
+                                    "fontWeight": "800"
+                            }
+                    ],
+                    "body-lg": [
+                            "18px",
+                            {
+                                    "lineHeight": "28px",
+                                    "fontWeight": "500"
+                            }
+                    ]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .soft-plump {
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .soft-plump:hover {
+            transform: scale(1.02);
+        }
+        .soft-plump:active {
+            transform: scale(0.98);
+        }
+        .soft-border {
+            border: 2px solid rgba(0, 71, 144, 0.1);
+        }
+        .sunken-capsule {
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+        }
+        
+        /* Drawer animation */
+        @keyframes slideInRight {
+            from { transform: translateX(100%); }
+            to { transform: translateX(0); }
+        }
+        .drawer-slide-in {
+            animation: slideInRight 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md h-screen overflow-hidden flex relative">
+<!-- Background Mockup (to show drawer context) -->
+<div class="flex-1 p-margin opacity-30 transition-opacity duration-300 pointer-events-none">
+<header class="flex justify-between items-center mb-12">
+<h1 class="font-headline-xl text-headline-xl text-primary">Happy Campus</h1>
+</header>
+<div class="grid grid-cols-3 gap-8">
+<div class="h-64 bg-surface-container rounded-xl soft-border"></div>
+<div class="h-64 bg-surface-container rounded-xl soft-border"></div>
+<div class="h-64 bg-surface-container rounded-xl soft-border"></div>
+</div>
+</div>
+<!-- Overlay -->
+<div class="absolute inset-0 bg-black/20 z-40 transition-opacity" id="drawer-overlay"></div>
+<!-- Drawer Panel -->
+<aside class="absolute right-0 top-0 bottom-0 w-[560px] bg-surface shadow-2xl z-50 drawer-slide-in rounded-l-xl flex flex-col soft-border" id="student-drawer">
+<!-- Header -->
+<header class="p-md border-b-2 border-surface-container-high flex items-center justify-between bg-surface-bright rounded-tl-xl shrink-0">
+<div class="flex items-center gap-md">
+<div class="relative">
+<img alt="Leo M. Avatar" class="w-20 h-20 rounded-full border-4 border-surface shadow-sm object-cover" data-alt="A brightly lit, high-quality photograph of a young primary school boy smiling cheerfully. He has short dark hair and is wearing a colorful, neat school uniform. The background is a soft, blurred classroom setting in a bright, modern light-mode style. The overall mood is energetic and happy, fitting a modern cartoon-like educational brand." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDec8t8_s6TgrBHYASyVtuXkxBXLCX5fIJy7RGZ6UqN2QY8rITKbEJMoiA1wtz_UWrSuRwq2j0IxZp7btkka5YPYnhibbSSRNR5rsZuzX5iBHVjYq7up48aoHi2WtmT2JTfz3fSutHIxTssnGllVYcX24agQV-WyWBZCdY90KfZHZE5XDX4PxAYNnpgpWQUVVBC-9V7_V-sC_k-l1XX9kVGUFx2MGDOaf0Hdm1ADIlm1A1TesF4dIjNd8l_Hc_9e82kJEtNbWxewG-f"/>
+<div class="absolute -bottom-2 -right-2 bg-secondary text-on-secondary w-8 h-8 rounded-full flex items-center justify-center font-label-bold text-label-bold border-2 border-surface">
+<span class="material-symbols-outlined" style="font-size: 16px;">stars</span>
+</div>
+</div>
+<div>
+<h2 class="font-headline-lg text-headline-lg text-primary">Leo M.</h2>
+<p class="text-on-surface-variant font-body-lg flex items-center gap-2 mt-xs">
+<span class="material-symbols-outlined text-outline">school</span>
+                        Grade 3 - Ms. Frizzle's Class
+                    </p>
+</div>
+</div>
+<button class="w-12 h-12 rounded-full bg-surface-container hover:bg-surface-container-highest flex items-center justify-center text-on-surface-variant transition-colors soft-plump" onclick="document.getElementById('student-drawer').style.transform='translateX(100%)'; document.getElementById('drawer-overlay').style.opacity='0'; setTimeout(()=&gt;window.location.reload(), 300)">
+<span class="material-symbols-outlined">close</span>
+</button>
+</header>
+<!-- Scrollable Content -->
+<div class="flex-1 overflow-y-auto p-md space-y-md bg-surface-container-low">
+<!-- Score Overview (Bento) -->
+<section class="grid grid-cols-2 gap-sm">
+<!-- Main Growth Value -->
+<div class="col-span-2 bg-surface rounded-lg p-md soft-border flex items-center justify-between soft-plump relative overflow-hidden">
+<!-- Decorative background element -->
+<div class="absolute -right-8 -top-8 w-32 h-32 bg-primary-fixed-dim rounded-full opacity-20 pointer-events-none"></div>
+<div>
+<p class="text-on-surface-variant font-label-bold text-label-bold uppercase tracking-wide flex items-center gap-2 mb-sm">
+<span class="material-symbols-outlined text-primary">trending_up</span>
+                            School Growth Value
+                        </p>
+<div class="flex items-end gap-xs">
+<span class="font-headline-xl text-headline-xl text-primary leading-none">1,240</span>
+<span class="text-body-lg text-outline pb-1">XP</span>
+</div>
+</div>
+<div class="w-16 h-16 bg-primary-fixed rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-4xl" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+</div>
+</div>
+<!-- Spendable Points -->
+<div class="bg-surface rounded-lg p-sm soft-border soft-plump flex flex-col justify-center items-center text-center">
+<p class="text-on-surface-variant font-label-bold text-label-bold mb-xs">Available Points</p>
+<div class="flex items-center gap-xs text-secondary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">monetization_on</span>
+<span class="font-headline-lg-mobile text-headline-lg-mobile">450</span>
+</div>
+</div>
+<!-- Weekly Net -->
+<div class="bg-surface rounded-lg p-sm soft-border soft-plump flex flex-col justify-center items-center text-center">
+<p class="text-on-surface-variant font-label-bold text-label-bold mb-xs">Weekly Net Score</p>
+<div class="flex items-center gap-xs text-[#006b5e]"> <!-- Custom green fitting the warm palette, using arbitrary for this specific functional color if no strict named token fits 'positive', but ideally we'd use a success token if one existed. We'll use secondary-container as it's a soft blue/cyan that feels positive in this context -->
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">arrow_upward</span>
+<span class="font-headline-lg-mobile text-headline-lg-mobile text-secondary">+35</span>
+</div>
+</div>
+</section>
+<!-- Growth Journey -->
+<section class="bg-surface rounded-lg p-md soft-border">
+<h3 class="font-body-lg text-body-lg text-primary font-bold mb-sm flex items-center gap-2">
+<span class="material-symbols-outlined">map</span>
+                    Growth Journey
+                </h3>
+<div class="relative pt-lg pb-md px-sm">
+<!-- Track Line -->
+<div class="absolute top-1/2 left-8 right-8 h-4 bg-surface-container-high rounded-full -translate-y-1/2 overflow-hidden sunken-capsule">
+<div class="h-full bg-secondary-fixed-dim w-1/2 rounded-full"></div>
+</div>
+<div class="flex justify-between items-center relative z-10">
+<!-- Stage 1 (Unlocked) -->
+<div class="flex flex-col items-center gap-xs">
+<div class="w-24 h-24 bg-surface rounded-full soft-border soft-plump flex items-center justify-center p-2 relative">
+<img alt="JiuJiu Mascot Stage 1" class="w-full h-full object-contain drop-shadow-md" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBBABvre7bGJLco06PR_7QHheFNU-giDwCn6BJelcEpb_qer_QgjY-Doy8RIFB3trx6Wmdlbio08sxqqcFS77J_pjOw4QTDAa9_326p7w6Q3X0r8ukGjNIJy58ZMmdyHZQxnvkU1dfPH1dnd9o_msqjzSm0_8PwNUyu1DIEmgAc2jDe7w-nJwtgGlT2pmKxsgCboY_fkpsMcF4duVgP_j7xQKO2WP8eA7NpPh7NoserfYdxxZid-YyTTJGT97NWtMKTeipvT-UPJMuY"/>
+<div class="absolute -bottom-2 bg-secondary text-on-secondary px-3 py-1 rounded-full font-label-bold text-[10px]">UNLOCKED</div>
+</div>
+<span class="font-label-bold text-label-bold text-on-surface mt-2">Mascot</span>
+</div>
+<!-- Stage 2 (Locked) -->
+<div class="flex flex-col items-center gap-xs opacity-60">
+<div class="w-20 h-20 bg-surface-container rounded-full soft-border flex items-center justify-center p-2 border-dashed border-outline-variant">
+<span class="material-symbols-outlined text-outline text-4xl">egg</span>
+</div>
+<span class="font-label-bold text-label-bold text-outline mt-2">Pet Egg</span>
+</div>
+<!-- Stage 3 (Locked) -->
+<div class="flex flex-col items-center gap-xs opacity-40">
+<div class="w-16 h-16 bg-surface-container rounded-full soft-border flex items-center justify-center p-2 border-dashed border-outline-variant">
+<span class="material-symbols-outlined text-outline text-3xl">lock</span>
+</div>
+<span class="font-label-bold text-label-bold text-outline mt-2">Stage 3</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Recent Activity Feed -->
+<section class="bg-surface rounded-lg p-md soft-border">
+<div class="flex justify-between items-center mb-md">
+<h3 class="font-body-lg text-body-lg text-primary font-bold flex items-center gap-2">
+<span class="material-symbols-outlined">history</span>
+                        Recent Activity
+                    </h3>
+<button class="text-secondary font-label-bold text-label-bold hover:underline">View All</button>
+</div>
+<div class="space-y-sm">
+<!-- Activity Item (Positive) -->
+<div class="flex items-center gap-sm p-sm rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors soft-border">
+<div class="w-12 h-12 bg-secondary-fixed rounded-full flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-on-secondary-fixed" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</div>
+<div class="flex-1">
+<p class="font-body-md text-on-surface font-bold">Helping Others</p>
+<p class="text-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">person</span>
+                                Mr. Davis • Today, 10:30 AM
+                            </p>
+</div>
+<div class="font-headline-lg-mobile text-headline-lg-mobile text-secondary font-black">
+                            +2
+                        </div>
+</div>
+<!-- Activity Item (Positive) -->
+<div class="flex items-center gap-sm p-sm rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors soft-border">
+<div class="w-12 h-12 bg-tertiary-fixed rounded-full flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-on-tertiary-fixed" style="font-variation-settings: 'FILL' 1;">calculate</span>
+</div>
+<div class="flex-1">
+<p class="font-body-md text-on-surface font-bold">Math Excellence</p>
+<p class="text-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">person</span>
+                                Ms. Frizzle • Yesterday
+                            </p>
+</div>
+<div class="font-headline-lg-mobile text-headline-lg-mobile text-secondary font-black">
+                            +3
+                        </div>
+</div>
+<!-- Activity Item (Negative) -->
+<div class="flex items-center gap-sm p-sm rounded-lg bg-error-container/30 hover:bg-error-container/50 transition-colors soft-border border-error/20">
+<div class="w-12 h-12 bg-error-container rounded-full flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-on-error-container">volume_off</span>
+</div>
+<div class="flex-1">
+<p class="font-body-md text-on-surface font-bold">Talking out of turn</p>
+<p class="text-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">person</span>
+                                Ms. Frizzle • Mon, 2:15 PM
+                            </p>
+</div>
+<div class="font-headline-lg-mobile text-headline-lg-mobile text-error font-black">
+                            -1
+                        </div>
+</div>
+</div>
+</section>
+<!-- Home Points -->
+<section class="bg-surface rounded-lg p-md soft-border flex items-center justify-between">
+<div class="flex items-center gap-sm">
+<div class="w-12 h-12 bg-tertiary-fixed-dim rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary" style="font-variation-settings: 'FILL' 1;">home</span>
+</div>
+<div>
+<h3 class="font-body-lg text-body-lg text-primary font-bold">Home Points</h3>
+<p class="text-sm text-on-surface-variant">Linked to Parent App</p>
+</div>
+</div>
+<div class="flex items-center gap-xs">
+<span class="font-headline-lg-mobile text-headline-lg-mobile text-tertiary">120</span>
+<span class="material-symbols-outlined text-tertiary">stars</span>
+</div>
+</section>
+</div>
+<!-- Footer Actions -->
+<footer class="p-md border-t-2 border-surface-container-high bg-surface-bright rounded-bl-xl shrink-0 flex gap-sm">
+<button class="flex-1 bg-surface-container text-on-surface-variant font-label-bold text-label-bold py-4 rounded-full soft-border hover:bg-surface-container-highest transition-colors soft-plump flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">edit_document</span>
+                New Note
+            </button>
+<button class="flex-1 bg-primary text-on-primary font-label-bold text-label-bold py-4 rounded-full border-b-4 border-on-primary-fixed-variant hover:bg-primary/90 transition-colors soft-plump flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">add_circle</span>
+                Award Points
+            </button>
+</footer>
+</aside>
+</body></html>

@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Class Management - Happy Campus</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary": "#006780",
+                        "surface-container-highest": "#e4e3d7",
+                        "on-primary": "#ffffff",
+                        "surface-container-high": "#e9e9dd",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-container": "#7a5b00",
+                        "surface-bright": "#fbfaee",
+                        "surface-container": "#efeee3",
+                        "error-container": "#ffdad6",
+                        "error": "#ba1a1a",
+                        "primary-fixed-dim": "#aac7ff",
+                        "surface-variant": "#e4e3d7",
+                        "outline-variant": "#c2c6d4",
+                        "on-tertiary-fixed": "#251a00",
+                        "primary-container": "#1a5fb4",
+                        "inverse-on-surface": "#f2f1e5",
+                        "primary-fixed": "#d6e3ff",
+                        "on-primary-fixed-variant": "#00458d",
+                        "on-tertiary-fixed-variant": "#5b4300",
+                        "inverse-surface": "#303129",
+                        "background": "#fbfaee",
+                        "tertiary-fixed-dim": "#edc157",
+                        "outline": "#727783",
+                        "primary": "#004790",
+                        "secondary-fixed-dim": "#5bd5fc",
+                        "surface": "#fbfaee",
+                        "on-primary-fixed": "#001b3e",
+                        "on-secondary-fixed": "#001f28",
+                        "on-error-container": "#93000a",
+                        "tertiary-fixed": "#ffdf9b",
+                        "on-surface": "#1b1c15",
+                        "on-error": "#ffffff",
+                        "secondary-fixed": "#b7eaff",
+                        "surface-container-low": "#f5f4e8",
+                        "on-tertiary-container": "#ffd679",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-container": "#005c72",
+                        "tertiary": "#5c4400",
+                        "on-secondary": "#ffffff",
+                        "on-surface-variant": "#424752",
+                        "on-primary-container": "#cbdcff",
+                        "inverse-primary": "#aac7ff",
+                        "surface-tint": "#175db2",
+                        "on-secondary-fixed-variant": "#004e61",
+                        "on-background": "#1b1c15",
+                        "surface-dim": "#dbdbcf",
+                        "secondary-container": "#5ed8ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "lg": "48px",
+                        "sm": "12px",
+                        "md": "24px",
+                        "base": "8px",
+                        "gutter": "24px",
+                        "xl": "80px",
+                        "margin": "32px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "headline-xl": ["Plus Jakarta Sans"],
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "label-bold": ["Plus Jakarta Sans"],
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "body-md": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "800"}],
+                        "headline-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "800"}],
+                        "label-bold": ["14px", {"lineHeight": "20px", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "500"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "500"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill-1 {
+            font-variation-settings: 'FILL' 1;
+        }
+        
+        /* Soft Plump effect */
+        .btn-plump {
+            box-shadow: 0 4px 10px rgba(0, 71, 144, 0.1);
+            transition: all 0.2s ease;
+            border-bottom: 2px solid rgba(0, 0, 0, 0.1);
+        }
+        .btn-plump:active {
+            transform: scale(0.98);
+            box-shadow: 0 2px 5px rgba(0, 71, 144, 0.1);
+            border-bottom-width: 0px;
+            transform: translateY(2px);
+        }
+
+        .card-plump {
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            border: 2px solid rgba(0, 71, 144, 0.1);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .card-plump:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Input well */
+        .input-well {
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
+            border: 2px solid transparent;
+        }
+        .input-well:focus-within {
+            border-color: rgba(0, 71, 144, 0.3);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased flex h-screen overflow-hidden selection:bg-primary-container selection:text-on-primary-container">
+<!-- SideNavBar (Web Only) -->
+<nav class="hidden md:flex fixed left-0 top-0 h-screen w-64 flex-col py-md z-40 bg-surface-container shadow-md rounded-r-lg">
+<!-- Header -->
+<div class="px-md pb-md mb-md border-b-2 border-surface-container-high flex flex-col items-center">
+<div class="w-24 h-24 bg-surface-bright rounded-full flex items-center justify-center mb-sm shadow-sm overflow-hidden border-2 border-primary-fixed">
+<img alt="School Mascot Avatar" class="w-full h-full object-cover" data-alt="A stylized, modern cartoon mascot of a friendly blue droplet character with a leaf pattern on its head, wearing a blue shirt and shorts, happily playing soccer. The art style is bright, flat-colored vector illustration with thick outlines, suitable for a primary school app. The mascot expresses joy and energy." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBBABvre7bGJLco06PR_7QHheFNU-giDwCn6BJelcEpb_qer_QgjY-Doy8RIFB3trx6Wmdlbio08sxqqcFS77J_pjOw4QTDAa9_326p7w6Q3X0r8ukGjNIJy58ZMmdyHZQxnvkU1dfPH1dnd9o_msqjzSm0_8PwNUyu1DIEmgAc2jDe7w-nJwtgGlT2pmKxsgCboY_fkpsMcF4duVgP_j7xQKO2WP8eA7NpPh7NoserfYdxxZid-YyTTJGT97NWtMKTeipvT-UPJMuY"/>
+</div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-extrabold text-primary text-center leading-tight">Happy Campus</h1>
+<p class="font-label-bold text-label-bold text-on-surface-variant text-center mt-1">Primary Portal</p>
+</div>
+<!-- Navigation Links -->
+<div class="flex-1 overflow-y-auto px-sm space-y-2">
+<a class="text-on-surface-variant mx-2 my-1 flex items-center gap-3 p-4 hover:bg-primary-fixed hover:text-on-primary-fixed rounded-full transition-colors font-label-bold text-label-bold group" href="#">
+<span class="material-symbols-outlined text-2xl group-hover:scale-110 transition-transform">home</span>
+                Home
+            </a>
+<a class="bg-primary text-on-primary rounded-full mx-2 my-1 flex items-center gap-3 p-4 font-label-bold text-label-bold shadow-md" href="#">
+<span class="material-symbols-outlined text-2xl fill-1">school</span>
+                Classroom
+            </a>
+<a class="text-on-surface-variant mx-2 my-1 flex items-center gap-3 p-4 hover:bg-primary-fixed hover:text-on-primary-fixed rounded-full transition-colors font-label-bold text-label-bold group" href="#">
+<span class="material-symbols-outlined text-2xl group-hover:scale-110 transition-transform">stars</span>
+                Achievement
+            </a>
+<a class="text-on-surface-variant mx-2 my-1 flex items-center gap-3 p-4 hover:bg-primary-fixed hover:text-on-primary-fixed rounded-full transition-colors font-label-bold text-label-bold group" href="#">
+<span class="material-symbols-outlined text-2xl group-hover:scale-110 transition-transform">event</span>
+                Calendar
+            </a>
+<a class="text-on-surface-variant mx-2 my-1 flex items-center gap-3 p-4 hover:bg-primary-fixed hover:text-on-primary-fixed rounded-full transition-colors font-label-bold text-label-bold group" href="#">
+<span class="material-symbols-outlined text-2xl group-hover:scale-110 transition-transform">group</span>
+                Staff
+            </a>
+</div>
+<!-- Footer -->
+<div class="px-md pt-md mt-auto border-t-2 border-surface-container-high space-y-2">
+<button class="w-full bg-primary text-on-primary font-label-bold text-label-bold py-3 px-4 rounded-full flex items-center justify-center gap-2 btn-plump mb-4">
+<span class="material-symbols-outlined">add</span>
+                New Evaluation
+            </button>
+<a class="text-on-surface-variant flex items-center gap-3 p-3 hover:bg-surface-container-highest rounded-full transition-colors font-label-bold text-label-bold" href="#">
+<span class="material-symbols-outlined">help</span>
+                Help
+            </a>
+<a class="text-on-surface-variant flex items-center gap-3 p-3 hover:bg-error-container hover:text-on-error-container rounded-full transition-colors font-label-bold text-label-bold" href="#">
+<span class="material-symbols-outlined">logout</span>
+                Logout
+            </a>
+</div>
+</nav>
+<!-- TopNavBar (Mobile Only) -->
+<nav class="md:hidden fixed top-0 left-0 right-0 z-40 bg-surface-bright shadow-sm flex justify-between items-center w-full px-gutter py-base">
+<div class="flex items-center gap-2">
+<button class="p-2 text-primary hover:bg-surface-container-highest rounded-full active:scale-95 transition-transform duration-200">
+<span class="material-symbols-outlined text-2xl">menu</span>
+</button>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-black text-primary">Happy Campus</h1>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 text-primary hover:bg-surface-container-highest rounded-full active:scale-95 transition-transform duration-200">
+<span class="material-symbols-outlined text-2xl">notifications</span>
+</button>
+<div class="w-10 h-10 rounded-full bg-surface-container border-2 border-primary-fixed overflow-hidden">
+<img alt="Principal Avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAscsbLkiHv8KtqLX5n1tIFhMtdiFbjp-i-Kjfm8BC2i74tknh4I0GeO_UBdXndaBzqWW0qajpQmvVEaIN-AJOIjW_sXQF_XfJ4ufltd526VasiP1zUYR3OCq1GEq7OKxn7IcarKPbHbSLLobG6xuK2mLhY1zSTqkfJ2AJUnSlSP1zYInhOmvvMGxQZueoqpz3B0jpB0UgfUAyKUp7KXL7x3Vw4qKZhuqYgPbheo980YHpsb-voC2mTNYRFQkKAmKlWn7LINlC40lqH"/>
+</div>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 md:ml-64 h-screen overflow-y-auto pt-20 md:pt-0 bg-background">
+<div class="max-w-screen-xl mx-auto px-gutter py-margin md:py-xl">
+<!-- Page Header & Actions -->
+<header class="flex flex-col md:flex-row md:items-end justify-between gap-md mb-xl">
+<div>
+<div class="flex items-center gap-3 mb-2">
+<div class="w-12 h-12 bg-primary-fixed text-on-primary-fixed rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-2xl fill-1">school</span>
+</div>
+<h2 class="font-headline-xl text-headline-xl md:text-headline-xl text-on-surface">Classrooms</h2>
+</div>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">Manage your school's classes, assign teachers, and monitor student capacity.</p>
+</div>
+<div class="flex gap-4">
+<div class="input-well bg-surface-container flex items-center rounded-full px-4 py-2 min-w-[250px]">
+<span class="material-symbols-outlined text-outline mr-2">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-on-surface font-body-md w-full placeholder:text-outline-variant" placeholder="Search classes..." type="text"/>
+</div>
+<button class="bg-primary text-on-primary font-label-bold text-label-bold py-3 px-6 rounded-full flex items-center justify-center gap-2 btn-plump whitespace-nowrap">
+<span class="material-symbols-outlined">add</span>
+                        New Class
+                    </button>
+</div>
+</header>
+<!-- Filters -->
+<div class="flex gap-3 mb-md overflow-x-auto pb-4 hide-scrollbar">
+<button class="bg-primary-container text-on-primary-container font-label-bold text-label-bold px-6 py-2 rounded-full border-2 border-primary-container whitespace-nowrap">All Classes</button>
+<button class="bg-surface text-on-surface-variant font-label-bold text-label-bold px-6 py-2 rounded-full border-2 border-surface-container-high hover:bg-surface-container transition-colors whitespace-nowrap">Grade 1</button>
+<button class="bg-surface text-on-surface-variant font-label-bold text-label-bold px-6 py-2 rounded-full border-2 border-surface-container-high hover:bg-surface-container transition-colors whitespace-nowrap">Grade 2</button>
+<button class="bg-surface text-on-surface-variant font-label-bold text-label-bold px-6 py-2 rounded-full border-2 border-surface-container-high hover:bg-surface-container transition-colors whitespace-nowrap">Grade 3</button>
+</div>
+<!-- Class Cards List -->
+<div class="space-y-sm">
+<!-- Class Card 1 -->
+<div class="card-plump bg-surface-container-lowest rounded-[24px] p-6 flex flex-col md:flex-row items-center gap-6 relative overflow-hidden group">
+<div class="absolute top-0 left-0 w-2 h-full bg-secondary"></div>
+<div class="w-20 h-20 rounded-[20px] bg-secondary-fixed flex items-center justify-center shrink-0">
+<span class="font-headline-lg text-headline-lg text-on-secondary-fixed">1A</span>
+</div>
+<div class="flex-1 flex flex-col md:flex-row items-start md:items-center justify-between w-full gap-6">
+<div class="space-y-1">
+<h3 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface flex items-center gap-2">
+                                Sunshine Bears
+                                <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-primary-fixed text-on-primary-fixed font-label-bold text-[12px] uppercase tracking-wide">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+                                    Active
+                                </span>
+</h3>
+<p class="font-body-md text-body-md text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">meeting_room</span> Room 101, East Wing
+                            </p>
+</div>
+<div class="flex items-center gap-8 w-full md:w-auto">
+<!-- Teacher -->
+<div class="flex items-center gap-3">
+<img alt="Ms. Sarah Jenkins" class="w-12 h-12 rounded-full border-2 border-surface-variant object-cover" data-alt="A portrait of a smiling female primary school teacher with short hair, wearing a colorful, approachable cardigan. Bright, natural lighting, warm and inviting mood. Solid pastel background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBDfQC5hyjIN7ty-AHtsytLoJMTKBGKkEfnZk3avr_umBFd4RNnnbzXmFSDNk7fumTYrK3aZht0qqBQQUJsKxGHYidUt2EiYhClRA3NlaybUynCvIG8BOqHW-KHth_fpwAt2uwSFZUflacWvlZukzJv9iv7DdgJxZxhaTTZj-m_ru0fSCKT470i3-k2d-TKvulMDie--VACP_GNZkilpBDdvDZmQagZG72_M1hHDoMLcqEWMybQ3F0nsIPTCqRPg0Gj4YOBMU2Ped8j"/>
+<div>
+<p class="font-label-bold text-label-bold text-on-surface">Ms. Sarah</p>
+<p class="text-[12px] font-body-md text-on-surface-variant">Lead Teacher</p>
+</div>
+</div>
+<!-- Capacity -->
+<div class="hidden md:flex flex-col items-center">
+<p class="font-label-bold text-label-bold text-on-surface">22 / 25</p>
+<p class="text-[12px] font-body-md text-on-surface-variant">Students</p>
+</div>
+<!-- Actions -->
+<div class="ml-auto flex gap-2">
+<button class="w-10 h-10 rounded-full bg-surface-container-high hover:bg-primary-fixed hover:text-on-primary-fixed flex items-center justify-center transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined">edit</span>
+</button>
+<button class="w-10 h-10 rounded-full bg-surface-container-high hover:bg-primary-fixed hover:text-on-primary-fixed flex items-center justify-center transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Class Card 2 -->
+<div class="card-plump bg-surface-container-lowest rounded-[24px] p-6 flex flex-col md:flex-row items-center gap-6 relative overflow-hidden group">
+<div class="absolute top-0 left-0 w-2 h-full bg-tertiary-fixed-dim"></div>
+<div class="w-20 h-20 rounded-[20px] bg-tertiary-fixed flex items-center justify-center shrink-0">
+<span class="font-headline-lg text-headline-lg text-on-tertiary-fixed">1B</span>
+</div>
+<div class="flex-1 flex flex-col md:flex-row items-start md:items-center justify-between w-full gap-6">
+<div class="space-y-1">
+<h3 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface flex items-center gap-2">
+                                Happy Frogs
+                                <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-primary-fixed text-on-primary-fixed font-label-bold text-[12px] uppercase tracking-wide">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+                                    Active
+                                </span>
+</h3>
+<p class="font-body-md text-body-md text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">meeting_room</span> Room 102, East Wing
+                            </p>
+</div>
+<div class="flex items-center gap-8 w-full md:w-auto">
+<!-- Teacher -->
+<div class="flex items-center gap-3">
+<img alt="Mr. David Chen" class="w-12 h-12 rounded-full border-2 border-surface-variant object-cover" data-alt="A portrait of a friendly male primary school teacher with glasses, wearing a casual button-down shirt. Bright, natural lighting, warm and inviting mood. Solid pastel background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBN7CXAMEhDHG0tAbY2kr2FcwhNxZf8yaMbsd9KBgnggW80Sew9ywDxhu0fR5VbKUSdcfkMxO0AN_ZZO6jVSCJxfug61_pa7ASPXJXC7lYk2rtKAMChKjp2t5l5CMHbXwmH0SsiMUGIlsQhNWekdR9tW4-VNurNEK6oEVIAbq29Q8lEQ1DF3oqhNYWuCFXS-NV0kvnNoeVDeOrhhCLeFcDZL-LsMcjAuR_MqZ3O9NWTXimxt0dJa9a7DMOJ76K1CmS5_U2NOzVx5jQK"/>
+<div>
+<p class="font-label-bold text-label-bold text-on-surface">Mr. David</p>
+<p class="text-[12px] font-body-md text-on-surface-variant">Lead Teacher</p>
+</div>
+</div>
+<!-- Capacity -->
+<div class="hidden md:flex flex-col items-center">
+<p class="font-label-bold text-label-bold text-on-surface">24 / 25</p>
+<p class="text-[12px] font-body-md text-on-surface-variant">Students</p>
+</div>
+<!-- Actions -->
+<div class="ml-auto flex gap-2">
+<button class="w-10 h-10 rounded-full bg-surface-container-high hover:bg-primary-fixed hover:text-on-primary-fixed flex items-center justify-center transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined">edit</span>
+</button>
+<button class="w-10 h-10 rounded-full bg-surface-container-high hover:bg-primary-fixed hover:text-on-primary-fixed flex items-center justify-center transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-surface-bright shadow-[0_-4px_10px_rgba(0,0,0,0.05)] w-full pb-safe">
+<div class="flex justify-around items-center h-16">
+<a class="flex flex-col items-center justify-center w-full h-full text-on-surface-variant" href="#">
+<span class="material-symbols-outlined mb-1">home</span>
+<span class="text-[10px] font-label-bold">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center w-full h-full text-primary" href="#">
+<div class="bg-primary text-on-primary px-4 py-1 rounded-full mb-1">
+<span class="material-symbols-outlined fill-1">school</span>
+</div>
+<span class="text-[10px] font-label-bold">Classroom</span>
+</a>
+<a class="flex flex-col items-center justify-center w-full h-full text-on-surface-variant" href="#">
+<span class="material-symbols-outlined mb-1">stars</span>
+<span class="text-[10px] font-label-bold">Rewards</span>
+</a>
+<a class="flex flex-col items-center justify-center w-full h-full text-on-surface-variant" href="#">
+<span class="material-symbols-outlined mb-1">event</span>
+<span class="text-[10px] font-label-bold">Calendar</span>
+</a>
+</div>
+</nav>
+</body></html>

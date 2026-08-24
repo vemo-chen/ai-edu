@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Classroom Dashboard - Happy Campus</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "secondary": "#006780",
+                      "surface-container-highest": "#e4e3d7",
+                      "on-primary": "#ffffff",
+                      "surface-container-high": "#e9e9dd",
+                      "surface-container-lowest": "#ffffff",
+                      "tertiary-container": "#7a5b00",
+                      "surface-bright": "#fbfaee",
+                      "surface-container": "#efeee3",
+                      "error-container": "#ffdad6",
+                      "error": "#ba1a1a",
+                      "primary-fixed-dim": "#aac7ff",
+                      "surface-variant": "#e4e3d7",
+                      "outline-variant": "#c2c6d4",
+                      "on-tertiary-fixed": "#251a00",
+                      "primary-container": "#1a5fb4",
+                      "inverse-on-surface": "#f2f1e5",
+                      "primary-fixed": "#d6e3ff",
+                      "on-primary-fixed-variant": "#00458d",
+                      "on-tertiary-fixed-variant": "#5b4300",
+                      "inverse-surface": "#303129",
+                      "background": "#fbfaee",
+                      "tertiary-fixed-dim": "#edc157",
+                      "outline": "#727783",
+                      "primary": "#004790",
+                      "secondary-fixed-dim": "#5bd5fc",
+                      "surface": "#fbfaee",
+                      "on-primary-fixed": "#001b3e",
+                      "on-secondary-fixed": "#001f28",
+                      "on-error-container": "#93000a",
+                      "tertiary-fixed": "#ffdf9b",
+                      "on-surface": "#1b1c15",
+                      "on-error": "#ffffff",
+                      "secondary-fixed": "#b7eaff",
+                      "surface-container-low": "#f5f4e8",
+                      "on-tertiary-container": "#ffd679",
+                      "on-tertiary": "#ffffff",
+                      "on-secondary-container": "#005c72",
+                      "tertiary": "#5c4400",
+                      "on-secondary": "#ffffff",
+                      "on-surface-variant": "#424752",
+                      "on-primary-container": "#cbdcff",
+                      "inverse-primary": "#aac7ff",
+                      "surface-tint": "#175db2",
+                      "on-secondary-fixed-variant": "#004e61",
+                      "on-background": "#1b1c15",
+                      "surface-dim": "#dbdbcf",
+                      "secondary-container": "#5ed8ff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "1rem",
+                      "lg": "2rem",
+                      "xl": "3rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "xs": "4px",
+                      "lg": "48px",
+                      "sm": "12px",
+                      "md": "24px",
+                      "base": "8px",
+                      "gutter": "24px",
+                      "xl": "80px",
+                      "margin": "32px"
+              },
+              "fontFamily": {
+                      "headline-lg": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "headline-xl": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "headline-lg-mobile": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "label-bold": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "body-lg": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "body-md": [
+                              "Plus Jakarta Sans"
+                      ]
+              },
+              "fontSize": {
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "800"
+                              }
+                      ],
+                      "headline-xl": [
+                              "48px",
+                              {
+                                      "lineHeight": "56px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "800"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "800"
+                              }
+                      ],
+                      "label-bold": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "500"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+    </script>
+<style>
+        .dot-pattern {
+            background-image: radial-gradient(var(--tw-colors-secondary-container) 2px, transparent 2px);
+            background-size: 24px 24px;
+            background-position: 0 0, 12px 12px;
+            opacity: 0.15;
+        }
+        .soft-plump {
+            box-shadow: 0 4px 10px rgba(0, 71, 144, 0.1);
+        }
+        .squish-hover:hover {
+            transform: scale(0.98);
+        }
+        .bubble-tail::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 20px;
+            border-width: 10px 10px 0;
+            border-style: solid;
+            border-color: var(--tw-colors-surface-container-lowest) transparent transparent transparent;
+            display: block;
+            width: 0;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex">
+<!-- Pattern Overlay -->
+<div class="fixed inset-0 dot-pattern pointer-events-none z-0"></div>
+<!-- SideNavBar (Semantic Map: Classroom -> Active) -->
+<!-- Main Content Canvas -->
+<main class="flex-1 p-margin z-10 relative max-w-7xl mx-auto w-full">
+<!-- TopAppBar (Semantic: Hidden due to SideNav being the primary shell, but keeping a contextual header area) -->
+<header class="flex justify-between items-center mb-margin bg-surface-bright/80 backdrop-blur-sm p-md rounded-[2rem] border-2 border-primary/10 soft-plump">
+<div class="flex items-center gap-md">
+<img alt="Mascot Waving" class="w-16 h-16 rounded-full border-4 border-secondary-container" data-alt="A friendly, cartoonish 3D mascot of a bright blue raindrop character wearing a school uniform, waving happily in a brightly lit, modern cartoon style. The background is a clean white studio setup, emphasizing the colorful, nurturing, and playful nature of a primary school educational environment. The character has large, expressive eyes and a warm, inviting smile." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBBABvre7bGJLco06PR_7QHheFNU-giDwCn6BJelcEpb_qer_QgjY-Doy8RIFB3trx6Wmdlbio08sxqqcFS77J_pjOw4QTDAa9_326p7w6Q3X0r8ukGjNIJy58ZMmdyHZQxnvkU1dfPH1dnd9o_msqjzSm0_8PwNUyu1DIEmgAc2jDe7w-nJwtgGlT2pmKxsgCboY_fkpsMcF4duVgP_j7xQKO2WP8eA7NpPh7NoserfYdxxZid-YyTTJGT97NWtMKTeipvT-UPJMuY"/>
+<div>
+<h2 class="font-headline-lg text-headline-lg text-primary">Mrs. Frizzle's Room 3B</h2>
+<p class="text-on-surface-variant font-body-lg text-body-lg flex items-center gap-1">
+<span class="material-symbols-outlined text-secondary">mood</span>
+                        24 Students Present Today
+                    </p>
+</div>
+</div>
+<div class="flex gap-sm"><button class="bg-primary text-on-primary font-label-bold text-label-bold rounded-full py-2 px-6 flex items-center gap-2 hover:bg-primary-container hover:text-on-primary-container transition-colors active:scale-95 min-h-[48px] mr-2"><span class="material-symbols-outlined">settings</span>Manage System</button>
+<button class="bg-surface-container-lowest text-on-surface-variant border-2 border-primary/10 rounded-full p-3 soft-plump squish-hover transition-transform hover:bg-surface-container">
+<span class="material-symbols-outlined">filter_list</span>
+</button>
+<button class="bg-surface-container-lowest text-on-surface-variant border-2 border-primary/10 rounded-full p-3 soft-plump squish-hover transition-transform hover:bg-surface-container">
+<span class="material-symbols-outlined">search</span>
+</button>
+</div>
+</header>
+<!-- Bento Grid Layout -->
+<div class="flex flex-col lg:flex-row gap-gutter">
+<!-- Left 70%: Seating Chart -->
+<section class="lg:w-[70%]">
+<div class="bg-surface-container-low rounded-[2rem] p-md border-2 border-primary/10 soft-plump h-full">
+<div class="flex justify-between items-center mb-md">
+<h3 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary">grid_view</span>
+                            Seating Chart
+                        </h3>
+<div class="flex gap-2">
+<span class="bg-primary text-on-primary px-3 py-1 rounded-full font-label-bold text-label-bold text-sm">Reading Time</span>
+</div>
+</div>
+<!-- Desk Grid -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-sm"><!-- Column 1 -->
+<div class="flex flex-col gap-md">
+<div class="grid grid-cols-2 gap-2">
+<div class="bg-surface-container-lowest rounded-[2rem] p-3 border-2 border-primary/10 soft-plump flex flex-col items-center gap-1 cursor-pointer squish-hover transition-all duration-200">
+<img alt="Student" class="w-16 h-16 rounded-full border-4 border-primary-fixed" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB1gGCQ9Zk20fm_0YWqyBEegGzSJsGxEEIiIb__STaR5gkXR_1bWVwYAL0OxT-K_BcJfrFoZnInh7vb8PZdZ7jxsmKqJym4uNfahE_8sQzTb0Q3f933iLjKnthehxWUUCOKg3xbJ4XNrGZJL8XIFKrb1CCxjwnLLn-W0EGq8xE5BfJrjKHCCUu0SvqU8FweQpy8uHSJfIg15wZsTvPr2PwhlP7X4GPQV1F5m85LCMTI7kTYXrtdTPxX1imcgjMRMaO2XV2_Gx-PtQVm"/>
+<span class="font-label-bold text-label-bold text-on-surface text-xs">Leo M.</span>
+</div>
+<div class="bg-surface-container-lowest rounded-[2rem] p-3 border-2 border-primary/10 soft-plump flex flex-col items-center gap-1 cursor-pointer squish-hover transition-all duration-200">
+<img alt="Student" class="w-16 h-16 rounded-full border-4 border-primary-fixed" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA43GCsHbbqLXWBn43KvqN5wGVNG9rEh7zEHxUyjuU7J5o4YWjfja4ixd91kHzJcFwBYDjZS_K3NJTNTldKALulbCsAcp2ipXnOQgPjBa_QqqL8fr5gbBmYEhoCBtty71kmgTPoYelW8tOdl1EN-wnDS_iR18gyeJQ12gvYF5DWGu40tNaChlf5yqcgoR3ME_cTXMctVQKlebiGkYQEtkmftBRSqEvNGsCXhS5GVMbpNl-ZszkOpuUPHJcaMwj5XIeNR92WtEYuorWy"/>
+<span class="font-label-bold text-label-bold text-on-surface text-xs">Mia T.</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-2">
+<div class="bg-surface-variant/50 rounded-[2rem] border-2 border-dashed border-outline-variant p-3 flex flex-col items-center justify-center gap-1 min-h-[120px]">
+<span class="material-symbols-outlined text-outline text-2xl">chair</span>
+<span class="font-label-bold text-label-bold text-outline text-xs">Empty</span>
+</div>
+<div class="bg-surface-variant/50 rounded-[2rem] border-2 border-dashed border-outline-variant p-3 flex flex-col items-center justify-center gap-1 min-h-[120px]">
+<span class="material-symbols-outlined text-outline text-2xl">chair</span>
+<span class="font-label-bold text-label-bold text-outline text-xs">Empty</span>
+</div>
+</div>
+<!-- Repeat for 5 rows total per column to reach 40 capacity -->
+<div class="grid grid-cols-2 gap-2 opacity-40"><div class="bg-surface-variant/50 rounded-[2rem] border-2 border-dashed border-outline-variant p-3 flex flex-col items-center justify-center min-h-[80px]"><span class="text-xs font-label-bold text-outline">Row 3</span></div><div class="bg-surface-variant/50 rounded-[2rem] border-2 border-dashed border-outline-variant p-3 flex flex-col items-center justify-center min-h-[80px]"><span class="text-xs font-label-bold text-outline">Row 3</span></div></div>
+<div class="grid grid-cols-2 gap-2 opacity-40"><div class="bg-surface-variant/50 rounded-[2rem] border-2 border-dashed border-outline-variant p-3 flex flex-col items-center justify-center min-h-[80px]"><span class="text-xs font-label-bold text-outline">Row 4</span></div><div class="bg-surface-variant/50 rounded-[2rem] border-2 border-dashed border-outline-variant p-3 flex flex-col items-center justify-center min-h-[80px]"><span class="text-xs font-label-bold text-outline">Row 4</span></div></div>
+<div class="grid grid-cols-2 gap-2 opacity-40"><div class="bg-surface-variant/50 rounded-[2rem] border-2 border-dashed border-outline-variant p-3 flex flex-col items-center justify-center min-h-[80px]"><span class="text-xs font-label-bold text-outline">Row 5</span></div><div class="bg-surface-variant/50 rounded-[2rem] border-2 border-dashed border-outline-variant p-3 flex flex-col items-center justify-center min-h-[80px]"><span class="text-xs font-label-bold text-outline">Row 5</span></div></div>
+</div>
+<!-- Column 2 -->
+<div class="flex flex-col gap-md">
+<div class="grid grid-cols-2 gap-2">
+<div class="bg-surface-container-lowest rounded-[2rem] p-3 border-2 border-primary/10 soft-plump flex flex-col items-center gap-1 cursor-pointer squish-hover transition-all duration-200">
+<img alt="Student" class="w-16 h-16 rounded-full border-4 border-primary-fixed" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA-NLaSVLluQKWGNx0fdpASi9ZzIK4VcXNZpDK4YVXgZW9iHbejadHnPwQEBVH0MbZpLEMyAtvrDohyChEJ5wxuNhyJABLCQTSSpu5wF_gOSO52fEKmSXohGbwWHgYdPLib8UbKIX-PEJWlaK68VzSZB1_CdgNf1d7DEqrAwodjIHWLSn9vA9LLWMfzweY6v-Qj-f-Cf2Qkj574CHswt5-2M7Sz9IuG77nxSM0S1Cy7TN1agjTFv0qaNCwUOhdpzkApqPfc2Nv-Jlqu"/>
+<span class="font-label-bold text-label-bold text-on-surface text-xs">Sam K.</span>
+</div>
+<div class="bg-surface-container-lowest rounded-[2rem] p-3 border-2 border-primary/10 soft-plump flex flex-col items-center gap-1 cursor-pointer squish-hover transition-all duration-200">
+<img alt="Student" class="w-16 h-16 rounded-full border-4 border-primary-fixed" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBAolu6QCfL9IWuOP0_-rx2nanVpz1Ynd9FcMkYSNCKQyztCCJcbYvCQ9Rq6eZoUHaw8KTxj_VGJ4axh0c8XXjEZef3YVrwSnk_gytwpkAJeoKWAv9mOvA96Fd2-u3EunmQzaBKC7Jw9jtV3XH00p4Rx_PQ9duf25vVIG9Ob8dMsoaC6W7yegU7ImRSn2iJ7vnbRJ2N-OTEGunj6zWOj8nJ2r7MlVLKMgcW0ItaqM_FUYVYObupvw5NlGxRgG6tWSTiGnUSpcDwOXhO"/>
+<span class="font-label-bold text-label-bold text-on-surface text-xs">Chloe B.</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-2">
+<div class="bg-surface-variant/50 rounded-[2rem] border-2 border-dashed border-outline-variant p-3 flex flex-col items-center justify-center gap-1 min-h-[120px]">
+<span class="material-symbols-outlined text-outline text-2xl">chair</span>
+<span class="font-label-bold text-label-bold text-outline text-xs">Empty</span>
+</div>
+<div class="bg-surface-variant/50 rounded-[2rem] border-2 border-dashed border-outline-variant p-3 flex flex-col items-center justify-center gap-1 min-h-[120px]">
+<span class="material-symbols-outlined text-outline text-2xl">chair</span>
+<span class="font-label-bold text-label-bold text-outline text-xs">Empty</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-2 opacity-40"><div class="bg-surface-variant/50 rounded-[2rem] border-2 border-dashed border-outline-variant p-3 flex flex-col items-center justify-center min-h-[80px]"><span class="text-xs font-label-bold text-outline">Row 3</span></div><div class="bg-surface-variant/50 rounded-[2rem] border-2 border-dashed border-outline-variant p-3 flex flex-col items-center justify-center min-h-[80px]"><span class="text-xs font-label-bold text-outline">Row 3</span></div></div>
+<div class="grid grid-cols-2 gap-2 opacity-40"><div class="bg-surface-variant/50 rounded-[2rem] border-2 border-dashed border-outline-variant p-3 flex flex-col items-center justify-center min-h-[80px]"><span class="text-xs font-label-bold text-outline">Row 4</span></div><div class="bg-surface-variant/50 rounded-[2rem] border-2 border-dashed border-outline-variant p-3 flex flex-col items-center justify-center min-h-[80px]"><span class="text-xs font-label-bold text-outline">Row 4</span></div></div>
+<div class="grid grid-cols-2 gap-2 opacity-40"><div class="bg-surface-variant/50 rounded-[2rem] border-2 border-dashed border-outline-variant p-3 flex flex-col items-center justify-center min-h-[80px]"><span class="text-xs font-label-bold text-outline">Row 5</span></div><div class="bg-surface-variant/50 rounded-[2rem] border-2 border-dashed border-outline-variant p-3 flex flex-col items-center justify-center min-h-[80px]"><span class="text-xs font-label-bold text-outline">Row 5</span></div></div>
+</div>
+<!-- Column 3 -->
+<div class="flex flex-col gap-md">
+<div class="grid grid-cols-2 gap-2">
+<div class="bg-surface-container-lowest rounded-[2rem] p-3 border-2 border-primary/10 soft-plump flex flex-col items-center gap-1 cursor-pointer squish-hover transition-all duration-200">
+<img alt="Student" class="w-16 h-16 rounded-full border-4 border-primary-fixed" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCLTJ02k-vjJ-gDVPKtN-E8Q4IHMLQmLB7Jmo49W9-x5hc7j4zL2tLwcxtmBHZppAX5IoJjsHefsGHAyQqM6LiBRawTiz8peozn1ztxiYESe8phwtdwoTSbSqtHU1wFeGv31KxNq6rVzM2v_YLy1aZjrGLzrVdCy6KGQ08q6aCovTkuropBz-Uv9ar26hIANRzIDy50aNvsXBwlRkw1wBs_H-B9W5JMK0GmO6HfU_M60Ow1fyO0_P6suslDySSOgq7UMBcOhD2plLCF"/>
+<span class="font-label-bold text-label-bold text-on-surface text-xs">Ryan P.</span>
+</div>
+<div class="bg-surface-container-lowest rounded-[2rem] p-3 border-2 border-primary/10 soft-plump flex flex-col items-center gap-1 cursor-pointer squish-hover transition-all duration-200">
+<img alt="Student" class="w-16 h-16 rounded-full border-4 border-primary-fixed" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCrtx3VQkgfsFtkxNsYoo-7-3m-8R8r9HW3jV6-MpCKLTOY6-50yU4l_y-RpsB69ZkOINmR3dJc_6gJLTYvAivfBsZnu7BoOGL1_ZEyuQijHJ4PZiEAa-qC5aYsjrQGk-shTaspYsnqvEuZTNJ_Fg0P8DQsRHQVdcqvp_WWyDvIInFfv9zusub9GRlCcS3Yrzhc2nMQL4daxea0Ip5dn2eiY_7tEEAKhjB9OTRcFX5wA3GWdAkQbK1aP0jNXOEesgtYWTdQYjvkYKqc"/>
+<span class="font-label-bold text-label-bold text-on-surface text-xs">Alex J.</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-2">
+<div class="bg-surface-variant/50 rounded-[2rem] border-2 border-dashed border-outline-variant p-3 flex flex-col items-center justify-center gap-1 min-h-[120px]">
+<span class="material-symbols-outlined text-outline text-2xl">chair</span>
+<span class="font-label-bold text-label-bold text-outline text-xs">Empty</span>
+</div>
+<div class="bg-surface-variant/50 rounded-[2rem] border-2 border-dashed border-outline-variant p-3 flex flex-col items-center justify-center gap-1 min-h-[120px]">
+<span class="material-symbols-outlined text-outline text-2xl">chair</span>
+<span class="font-label-bold text-label-bold text-outline text-xs">Empty</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-2 opacity-40"><div class="bg-surface-variant/50 rounded-[2rem] border-2 border-dashed border-outline-variant p-3 flex flex-col items-center justify-center min-h-[80px]"><span class="text-xs font-label-bold text-outline">Row 3</span></div><div class="bg-surface-variant/50 rounded-[2rem] border-2 border-dashed border-outline-variant p-3 flex flex-col items-center justify-center min-h-[80px]"><span class="text-xs font-label-bold text-outline">Row 3</span></div></div>
+<div class="grid grid-cols-2 gap-2 opacity-40"><div class="bg-surface-variant/50 rounded-[2rem] border-2 border-dashed border-outline-variant p-3 flex flex-col items-center justify-center min-h-[80px]"><span class="text-xs font-label-bold text-outline">Row 4</span></div><div class="bg-surface-variant/50 rounded-[2rem] border-2 border-dashed border-outline-variant p-3 flex flex-col items-center justify-center min-h-[80px]"><span class="text-xs font-label-bold text-outline">Row 4</span></div></div>
+<div class="grid grid-cols-2 gap-2 opacity-40"><div class="bg-surface-variant/50 rounded-[2rem] border-2 border-dashed border-outline-variant p-3 flex flex-col items-center justify-center min-h-[80px]"><span class="text-xs font-label-bold text-outline">Row 5</span></div><div class="bg-surface-variant/50 rounded-[2rem] border-2 border-dashed border-outline-variant p-3 flex flex-col items-center justify-center min-h-[80px]"><span class="text-xs font-label-bold text-outline">Row 5</span></div></div>
+</div>
+<!-- Column 4 -->
+<div class="flex flex-col gap-md">
+<div class="grid grid-cols-2 gap-2">
+<div class="bg-surface-container-lowest rounded-[2rem] p-3 border-2 border-primary/10 soft-plump flex flex-col items-center gap-1 cursor-pointer squish-hover transition-all duration-200">
+<img alt="Student" class="w-16 h-16 rounded-full border-4 border-primary-fixed" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAlQzdkf5OrdKg84CSdlzTZrt1UG9d6lHSdNi4qEJPsCh2vlU2-2SrEmDA9HypXNzViKRzm2uF-ra1bV8Z5keJSJ914GVLMOgjogwe35WQpME2SoD4Lu-m-zXV-YV8edRefe7EChFBlayDLU738yfcbNIevwdL5LPFtEGqoDD40HDnWDTpp6EBYTQK38iCpAPt0ZkNDgqLUMEZus_Q5m17e0qHzzvvuAGoiAaCwHaoFJBYJWDFaMTTYIVHnpCnvmQm7Ol3bwt68Te2H"/>
+<span class="font-label-bold text-label-bold text-on-surface text-xs">Lily W.</span>
+</div>
+<div class="bg-surface-variant/50 rounded-[2rem] border-2 border-dashed border-outline-variant p-3 flex flex-col items-center justify-center gap-1 min-h-[120px]">
+<span class="material-symbols-outlined text-outline text-2xl">chair</span>
+<span class="font-label-bold text-label-bold text-outline text-xs">Empty</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-2">
+<div class="bg-surface-variant/50 rounded-[2rem] border-2 border-dashed border-outline-variant p-3 flex flex-col items-center justify-center gap-1 min-h-[120px]">
+<span class="material-symbols-outlined text-outline text-2xl">chair</span>
+<span class="font-label-bold text-label-bold text-outline text-xs">Empty</span>
+</div>
+<div class="bg-surface-variant/50 rounded-[2rem] border-2 border-dashed border-outline-variant p-3 flex flex-col items-center justify-center gap-1 min-h-[120px]">
+<span class="material-symbols-outlined text-outline text-2xl">chair</span>
+<span class="font-label-bold text-label-bold text-outline text-xs">Empty</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-2 opacity-40"><div class="bg-surface-variant/50 rounded-[2rem] border-2 border-dashed border-outline-variant p-3 flex flex-col items-center justify-center min-h-[80px]"><span class="text-xs font-label-bold text-outline">Row 3</span></div><div class="bg-surface-variant/50 rounded-[2rem] border-2 border-dashed border-outline-variant p-3 flex flex-col items-center justify-center min-h-[80px]"><span class="text-xs font-label-bold text-outline">Row 3</span></div></div>
+<div class="grid grid-cols-2 gap-2 opacity-40"><div class="bg-surface-variant/50 rounded-[2rem] border-2 border-dashed border-outline-variant p-3 flex flex-col items-center justify-center min-h-[80px]"><span class="text-xs font-label-bold text-outline">Row 4</span></div><div class="bg-surface-variant/50 rounded-[2rem] border-2 border-dashed border-outline-variant p-3 flex flex-col items-center justify-center min-h-[80px]"><span class="text-xs font-label-bold text-outline">Row 4</span></div></div>
+<div class="grid grid-cols-2 gap-2 opacity-40"><div class="bg-surface-variant/50 rounded-[2rem] border-2 border-dashed border-outline-variant p-3 flex flex-col items-center justify-center min-h-[80px]"><span class="text-xs font-label-bold text-outline">Row 5</span></div><div class="bg-surface-variant/50 rounded-[2rem] border-2 border-dashed border-outline-variant p-3 flex flex-col items-center justify-center min-h-[80px]"><span class="text-xs font-label-bold text-outline">Row 5</span></div></div>
+</div></div>
+</div>
+</section>
+<!-- Right 30%: Activity & Leaderboard -->
+<aside class="lg:w-[30%] flex flex-col gap-gutter">
+<!-- Live Activity Feed -->
+<div class="bg-surface-container-lowest rounded-[2rem] p-md border-2 border-primary/10 soft-plump flex-1">
+<h3 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface flex items-center gap-2 mb-md border-b-2 border-surface-container-highest pb-2">
+<span class="material-symbols-outlined text-secondary">forum</span>
+                        Activity Feed
+                    </h3>
+<div class="flex flex-col gap-sm overflow-y-auto max-h-[300px] pr-2">
+<!-- Notification Bubble 1 -->
+<div class="bg-surface-bright rounded-xl p-3 border border-outline-variant/30 relative bubble-tail">
+<div class="flex items-start gap-2">
+<div class="bg-tertiary-fixed text-tertiary rounded-full p-1">
+<span class="material-symbols-outlined text-sm">campaign</span>
+</div>
+<div>
+<p class="font-label-bold text-label-bold text-on-surface">Sam earned a reading badge!</p>
+<p class="text-xs text-on-surface-variant mt-1">Just now</p>
+</div>
+</div>
+</div>
+<!-- Notification Bubble 2 -->
+<div class="bg-surface-bright rounded-xl p-3 border border-outline-variant/30 relative bubble-tail">
+<div class="flex items-start gap-2">
+<div class="bg-error-container text-on-error-container rounded-full p-1">
+<span class="material-symbols-outlined text-sm">info</span>
+</div>
+<div>
+<p class="font-label-bold text-label-bold text-on-surface">Mia needs a reminder on inside voices.</p>
+<p class="text-xs text-on-surface-variant mt-1">5 mins ago</p>
+</div>
+</div>
+</div>
+<!-- Notification Bubble 3 -->
+<div class="bg-surface-bright rounded-xl p-3 border border-outline-variant/30 relative bubble-tail">
+<div class="flex items-start gap-2">
+<div class="bg-primary text-on-primary rounded-full p-1">
+<span class="material-symbols-outlined text-sm">group</span>
+</div>
+<div>
+<p class="font-label-bold text-label-bold text-on-surface">Group 2 completed their math worksheet.</p>
+<p class="text-xs text-on-surface-variant mt-1">15 mins ago</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Leaderboard -->
+<div class="bg-tertiary-fixed/20 rounded-[2rem] p-md border-2 border-tertiary-fixed/40 soft-plump">
+<h3 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface flex items-center gap-2 mb-sm">
+<span class="material-symbols-outlined text-tertiary">workspace_premium</span>
+                        Star Students
+                    </h3>
+<ul class="flex flex-col gap-2">
+<li class="flex items-center justify-between bg-surface-container-lowest p-2 rounded-lg border border-primary/5">
+<div class="flex items-center gap-3">
+<span class="font-label-bold text-label-bold text-tertiary w-4">1.</span>
+<img alt="Sam" class="w-8 h-8 rounded-full border-2 border-tertiary-fixed" data-alt="Small thumbnail portrait of a young schoolboy wearing glasses, smiling gently. The lighting is bright and warm, fitting a primary school leaderboard section emphasizing positive reinforcement." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCLTJ02k-vjJ-gDVPKtN-E8Q4IHMLQmLB7Jmo49W9-x5hc7j4zL2tLwcxtmBHZppAX5IoJjsHefsGHAyQqM6LiBRawTiz8peozn1ztxiYESe8phwtdwoTSbSqtHU1wFeGv31KxNq6rVzM2v_YLy1aZjrGLzrVdCy6KGQ08q6aCovTkuropBz-Uv9ar26hIANRzIDy50aNvsXBwlRkw1wBs_H-B9W5JMK0GmO6HfU_M60Ow1fyO0_P6suslDySSOgq7UMBcOhD2plLCF"/>
+<span class="font-body-md text-body-md text-on-surface">Sam K.</span>
+</div>
+<span class="bg-tertiary-fixed text-tertiary px-2 py-1 rounded-full text-xs font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">star</span> 24
+                            </span>
+</li>
+<li class="flex items-center justify-between bg-surface-container-lowest p-2 rounded-lg border border-primary/5">
+<div class="flex items-center gap-3">
+<span class="font-label-bold text-label-bold text-on-surface-variant w-4">2.</span>
+<img alt="Leo" class="w-8 h-8 rounded-full border-2 border-outline-variant" data-alt="Small thumbnail portrait of a cheerful young boy with curly hair, smiling. The lighting is soft and bright, fitting a positive classroom environment leaderboard." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCrtx3VQkgfsFtkxNsYoo-7-3m-8R8r9HW3jV6-MpCKLTOY6-50yU4l_y-RpsB69ZkOINmR3dJc_6gJLTYvAivfBsZnu7BoOGL1_ZEyuQijHJ4PZiEAa-qC5aYsjrQGk-shTaspYsnqvEuZTNJ_Fg0P8DQsRHQVdcqvp_WWyDvIInFfv9zusub9GRlCcS3Yrzhc2nMQL4daxea0Ip5dn2eiY_7tEEAKhjB9OTRcFX5wA3GWdAkQbK1aP0jNXOEesgtYWTdQYjvkYKqc"/>
+<span class="font-body-md text-body-md text-on-surface">Leo M.</span>
+</div>
+<span class="bg-tertiary-fixed text-tertiary px-2 py-1 rounded-full text-xs font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">star</span> 18
+                            </span>
+</li>
+<li class="flex items-center justify-between bg-surface-container-lowest p-2 rounded-lg border border-primary/5">
+<div class="flex items-center gap-3">
+<span class="font-label-bold text-label-bold text-on-surface-variant w-4">3.</span>
+<img alt="Chloe" class="w-8 h-8 rounded-full border-2 border-outline-variant" data-alt="Small thumbnail portrait of a happy young student with a bright smile. The lighting is warm, emphasizing achievement in a primary school context." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAlQzdkf5OrdKg84CSdlzTZrt1UG9d6lHSdNi4qEJPsCh2vlU2-2SrEmDA9HypXNzViKRzm2uF-ra1bV8Z5keJSJ914GVLMOgjogwe35WQpME2SoD4Lu-m-zXV-YV8edRefe7EChFBlayDLU738yfcbNIevwdL5LPFtEGqoDD40HDnWDTpp6EBYTQK38iCpAPt0ZkNDgqLUMEZus_Q5m17e0qHzzvvuAGoiAaCwHaoFJBYJWDFaMTTYIVHnpCnvmQm7Ol3bwt68Te2H"/>
+<span class="font-body-md text-body-md text-on-surface">Chloe B.</span>
+</div>
+<span class="bg-tertiary-fixed text-tertiary px-2 py-1 rounded-full text-xs font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">star</span> 15
+                            </span>
+</li>
+</ul>
+</div>
+</aside>
+</div>
+</main>
+</body></html>

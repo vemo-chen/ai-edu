@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Happy Campus - Parent Homepage</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary": "#006780",
+                    "surface-container-highest": "#e4e3d7",
+                    "on-primary": "#ffffff",
+                    "surface-container-high": "#e9e9dd",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary-container": "#7a5b00",
+                    "surface-bright": "#fbfaee",
+                    "surface-container": "#efeee3",
+                    "error-container": "#ffdad6",
+                    "error": "#ba1a1a",
+                    "primary-fixed-dim": "#aac7ff",
+                    "surface-variant": "#e4e3d7",
+                    "outline-variant": "#c2c6d4",
+                    "on-tertiary-fixed": "#251a00",
+                    "primary-container": "#1a5fb4",
+                    "inverse-on-surface": "#f2f1e5",
+                    "primary-fixed": "#d6e3ff",
+                    "on-primary-fixed-variant": "#00458d",
+                    "on-tertiary-fixed-variant": "#5b4300",
+                    "inverse-surface": "#303129",
+                    "background": "#fbfaee",
+                    "tertiary-fixed-dim": "#edc157",
+                    "outline": "#727783",
+                    "primary": "#004790",
+                    "secondary-fixed-dim": "#5bd5fc",
+                    "surface": "#fbfaee",
+                    "on-primary-fixed": "#001b3e",
+                    "on-secondary-fixed": "#001f28",
+                    "on-error-container": "#93000a",
+                    "tertiary-fixed": "#ffdf9b",
+                    "on-surface": "#1b1c15",
+                    "on-error": "#ffffff",
+                    "secondary-fixed": "#b7eaff",
+                    "surface-container-low": "#f5f4e8",
+                    "on-tertiary-container": "#ffd679",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-container": "#005c72",
+                    "tertiary": "#5c4400",
+                    "on-secondary": "#ffffff",
+                    "on-surface-variant": "#424752",
+                    "on-primary-container": "#cbdcff",
+                    "inverse-primary": "#aac7ff",
+                    "surface-tint": "#175db2",
+                    "on-secondary-fixed-variant": "#004e61",
+                    "on-background": "#1b1c15",
+                    "surface-dim": "#dbdbcf",
+                    "secondary-container": "#5ed8ff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xs": "4px",
+                    "lg": "48px",
+                    "sm": "12px",
+                    "md": "24px",
+                    "base": "8px",
+                    "gutter": "24px",
+                    "xl": "80px",
+                    "margin": "32px"
+            },
+            "fontFamily": {
+                    "headline-lg": [
+                            "Plus Jakarta Sans"
+                    ],
+                    "headline-xl": [
+                            "Plus Jakarta Sans"
+                    ],
+                    "headline-lg-mobile": [
+                            "Plus Jakarta Sans"
+                    ],
+                    "label-bold": [
+                            "Plus Jakarta Sans"
+                    ],
+                    "body-lg": [
+                            "Plus Jakarta Sans"
+                    ],
+                    "body-md": [
+                            "Plus Jakarta Sans"
+                    ]
+            },
+            "fontSize": {
+                    "headline-lg": [
+                            "32px",
+                            {
+                                    "lineHeight": "40px",
+                                    "letterSpacing": "-0.01em",
+                                    "fontWeight": "800"
+                            }
+                    ],
+                    "headline-xl": [
+                            "48px",
+                            {
+                                    "lineHeight": "56px",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "800"
+                            }
+                    ],
+                    "headline-lg-mobile": [
+                            "24px",
+                            {
+                                    "lineHeight": "32px",
+                                    "fontWeight": "800"
+                            }
+                    ],
+                    "label-bold": [
+                            "14px",
+                            {
+                                    "lineHeight": "20px",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "body-lg": [
+                            "18px",
+                            {
+                                    "lineHeight": "28px",
+                                    "fontWeight": "500"
+                            }
+                    ],
+                    "body-md": [
+                            "16px",
+                            {
+                                    "lineHeight": "24px",
+                                    "fontWeight": "500"
+                            }
+                    ]
+            }
+    },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings:
+            'FILL' 1,
+            'wght' 400,
+            'GRAD' 0,
+            'opsz' 24
+        }
+        
+        .soft-shadow {
+            box-shadow: 0 4px 12px rgba(0, 71, 144, 0.08);
+        }
+        
+        .plump-button {
+            border-bottom: 3px solid rgba(0, 0, 0, 0.15);
+            transition: all 0.2s ease;
+        }
+        
+        .plump-button:active {
+            transform: translateY(2px);
+            border-bottom-width: 1px;
+            margin-bottom: 2px;
+        }
+        
+        /* Growth Journey Path */
+        .journey-line {
+            position: absolute;
+            top: 24px;
+            left: 24px;
+            right: 24px;
+            height: 4px;
+            background-color: #e9e9dd;
+            z-index: 0;
+            border-radius: 2px;
+        }
+        
+        .journey-progress {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            background-color: #5ed8ff;
+            border-radius: 2px;
+            width: 60%;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body-md selection:bg-secondary-container selection:text-on-secondary-container antialiased flex">
+<!-- Desktop Side Navigation -->
+<nav class="hidden md:flex flex-col fixed left-0 top-0 h-screen w-64 bg-surface-container shadow-md z-40 py-md rounded-r-lg">
+<div class="px-md mb-8 flex flex-col items-center">
+<div class="w-16 h-16 rounded-full bg-primary-container flex items-center justify-center mb-4">
+<img alt="School Mascot" class="w-12 h-12 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBafF2fywyE5zQ6fTXUfcXMm4zMxn3Ea4pAuS8wc4YclJOrzXXdcswtUBY6PM-sWLDxEHGkExoRRRboE0ej7_kOUBgjI-1FZf3QOxSLEzUa7q4_G4shjVJ4DNadoghw5NIqc-xdD66wopwhYjGru5YuRpPqg05FnUA1_buu7FowxD2NBch2Kn4MgWcex0YB46buGuHioz5UDUa6IP7eTMOXycm7HIBkCG7ObIh9dcp8yFenyYSY0n94nsXD6bKI4tH1wxPdsKs9Y5tR"/>
+</div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-extrabold text-secondary text-center">Happy Campus</h1>
+<p class="font-body-md text-on-surface-variant">Primary Portal</p>
+</div>
+<div class="px-md mb-6">
+<button class="w-full bg-primary text-on-primary py-3 rounded-full plump-button font-label-bold flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">add</span>
+                New Evaluation
+            </button>
+</div>
+<ul class="flex flex-col gap-2 flex-grow overflow-y-auto px-2">
+<li>
+<a class="bg-secondary-container text-on-secondary-container rounded-full mx-2 my-1 flex items-center gap-3 p-4 font-label-bold active:scale-90 transition-all duration-300 ease-out" href="#">
+<span class="material-symbols-outlined">home</span>
+                    Home
+                </a>
+</li>
+<li>
+<a class="text-on-surface-variant hover:bg-primary-fixed hover:text-on-primary-fixed rounded-full mx-2 my-1 flex items-center gap-3 p-4 font-label-bold active:scale-90 transition-all duration-300 ease-out" href="#">
+<span class="material-symbols-outlined">school</span>
+                    Classroom
+                </a>
+</li>
+<li>
+<a class="text-on-surface-variant hover:bg-primary-fixed hover:text-on-primary-fixed rounded-full mx-2 my-1 flex items-center gap-3 p-4 font-label-bold active:scale-90 transition-all duration-300 ease-out" href="#">
+<span class="material-symbols-outlined">stars</span>
+                    Achievement
+                </a>
+</li>
+<li>
+<a class="text-on-surface-variant hover:bg-primary-fixed hover:text-on-primary-fixed rounded-full mx-2 my-1 flex items-center gap-3 p-4 font-label-bold active:scale-90 transition-all duration-300 ease-out" href="#">
+<span class="material-symbols-outlined">event</span>
+                    Calendar
+                </a>
+</li>
+<li>
+<a class="text-on-surface-variant hover:bg-primary-fixed hover:text-on-primary-fixed rounded-full mx-2 my-1 flex items-center gap-3 p-4 font-label-bold active:scale-90 transition-all duration-300 ease-out" href="#">
+<span class="material-symbols-outlined">group</span>
+                    Staff
+                </a>
+</li>
+</ul>
+<div class="mt-auto px-2 border-t border-surface-container-highest pt-4">
+<a class="text-on-surface-variant hover:bg-primary-fixed hover:text-on-primary-fixed rounded-full mx-2 my-1 flex items-center gap-3 p-4 font-label-bold" href="#">
+<span class="material-symbols-outlined">help</span>
+                Help
+            </a>
+<a class="text-on-surface-variant hover:bg-primary-fixed hover:text-on-primary-fixed rounded-full mx-2 my-1 flex items-center gap-3 p-4 font-label-bold" href="#">
+<span class="material-symbols-outlined">logout</span>
+                Logout
+            </a>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-1 w-full max-w-screen-xl mx-auto pb-24 md:pb-8 md:pl-64 pt-6 px-4 md:px-8">
+<!-- Mobile Header -->
+<header class="md:hidden flex justify-between items-center mb-6">
+<div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-extrabold text-primary">Happy Campus</h1>
+</div>
+<div class="flex items-center gap-4 text-primary">
+<span class="material-symbols-outlined text-3xl">notifications</span>
+<span class="material-symbols-outlined text-3xl">settings</span>
+</div>
+</header>
+<!-- Student Profile Card -->
+<section class="bg-surface-container rounded-xl p-6 mb-8 border-2 border-primary border-opacity-10 soft-shadow flex items-center gap-6 relative overflow-hidden">
+<div class="absolute -right-12 -bottom-12 w-48 h-48 bg-secondary-container rounded-full opacity-20 blur-2xl"></div>
+<div class="w-24 h-24 bg-surface rounded-full p-1 border-4 border-white soft-shadow flex-shrink-0 z-10">
+<img alt="A smiling young boy with messy brown hair wearing a blue t-shirt, brightly lit against a soft, colorful background, reflecting a happy school day." class="w-full h-full rounded-full object-cover" data-alt="A portrait photo of a joyful primary school student, a young boy with expressive brown eyes and casual messy hair. He is wearing a bright blue t-shirt and smiling enthusiastically. The lighting is soft and cheerful, highlighting his energetic expression against a blurred, warm-toned classroom background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAjOlvHHlpnmhaOFPFOJfwZBdz06F4I7TdZl6bEoEqC3hgIKY9_1cWKw1B_AelFQ2_OHNpz4nzzvOP3P0XXuw5omh3jpP68nqPRU0cL4lSQQZdAfjh4_-kVc0c69YKPXXXdvUUsYZM0uPPZB6ghpO503tPAxc_w_TiMmm28MI-zGN4C1cgdcXq2-EtQFTvxU6OwEg71wR8_1igkG6h_LkfuBsRFzN9x-iU_BJDdOVofxQx_2Xrgd3AC-N-zgbtcSccz-7K2ubmZd08S"/>
+</div>
+<div class="flex-1 z-10">
+<div class="flex items-center gap-3 mb-1">
+<h2 class="font-headline-lg text-headline-lg text-primary">Leo's Portal</h2>
+<div class="bg-tertiary-fixed text-on-tertiary-fixed px-3 py-1 rounded-full flex items-center gap-1 font-label-bold text-sm">
+<span class="material-symbols-outlined" style="font-size: 16px;">verified</span>
+                        Grade 3
+                    </div>
+</div>
+<p class="font-body-lg text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary">mood</span>
+                    Feeling happy and ready to learn!
+                </p>
+</div>
+<!-- Mascot Injection -->
+<div class="hidden sm:block absolute right-6 bottom-0 w-32 h-32 z-10">
+<img alt="A colorful, cartoonish blue mascot character resembling a water drop or leaf, smiling broadly with big friendly eyes." class="w-full h-full object-contain drop-shadow-md" data-alt="A brightly colored, friendly cartoon mascot character standing playfully. The mascot is predominantly blue, vaguely leaf-shaped with large, expressive eyes and a cheerful smile, designed in a 'Modern Cartoon' style to appeal to primary school children." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDLje7y0UZ0QxekIxysY_UweDV9_CtzRja7vSxmyj0wVh1-sKxh1uSWjgXur8sNrDjPulZPx8caxCcsFJWcxCo60z_zQU1JamWnphhqRefhALtTpYwJPYQJmh-dHUig8ZtOIAzwVJ1-JmWz32371TAwWCnXn2uaa6g5k0RqsMy6lofe9_yH8R9URpw0fXdSAM2uNxHwFYZR2BoW5jIVcga8173yZXl8KCaIwAkdTpEb9pp1OZjWErNIJwTTad1y1FPIdUCzk4adP-Pw"/>
+</div>
+</section>
+<!-- Main Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+<!-- Points Clouds (Left Col on Desktop) -->
+<div class="md:col-span-4 flex flex-col gap-6">
+<!-- School Points -->
+<div class="bg-primary-fixed rounded-xl p-6 border-2 border-white soft-shadow relative overflow-hidden group hover:scale-[1.02] transition-transform">
+<div class="absolute -right-4 -top-4 w-24 h-24 bg-white rounded-full opacity-30"></div>
+<div class="absolute right-8 -bottom-8 w-16 h-16 bg-white rounded-full opacity-20"></div>
+<div class="flex items-center gap-4 mb-4 relative z-10">
+<div class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-primary text-2xl shadow-sm">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">school</span>
+</div>
+<h3 class="font-headline-lg-mobile text-headline-lg-mobile text-on-primary-fixed">School Points</h3>
+</div>
+<div class="flex items-end gap-2 relative z-10">
+<span class="text-5xl font-extrabold text-primary">145</span>
+<span class="font-label-bold text-on-primary-fixed-variant mb-2">pts</span>
+</div>
+<button class="mt-4 w-full bg-white text-primary py-2 rounded-full font-label-bold flex items-center justify-center gap-2 plump-button">
+<span class="material-symbols-outlined" style="font-size: 18px;">redeem</span>
+                        View Shop
+                    </button>
+</div>
+<!-- Home Points -->
+<div class="bg-secondary-fixed rounded-xl p-6 border-2 border-white soft-shadow relative overflow-hidden group hover:scale-[1.02] transition-transform">
+<div class="absolute -left-6 -top-6 w-32 h-32 bg-white rounded-full opacity-40"></div>
+<div class="flex justify-between items-start mb-4 relative z-10">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-secondary text-2xl shadow-sm">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home_work</span>
+</div>
+<h3 class="font-headline-lg-mobile text-headline-lg-mobile text-on-secondary-fixed">Home Points</h3>
+</div>
+<button class="text-secondary bg-white w-8 h-8 rounded-full flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined" style="font-size: 20px;">add</span>
+</button>
+</div>
+<div class="flex items-end gap-2 relative z-10">
+<span class="text-5xl font-extrabold text-secondary">42</span>
+<span class="font-label-bold text-on-secondary-fixed-variant mb-2">pts</span>
+</div>
+<p class="mt-4 text-sm text-on-secondary-fixed-variant font-medium bg-white/50 px-3 py-2 rounded-lg">
+                        You need 8 more for the next reward!
+                    </p>
+</div>
+</div>
+<!-- Central Content (Right Col on Desktop) -->
+<div class="md:col-span-8 flex flex-col gap-6">
+<!-- Growth Journey Path -->
+<section class="bg-surface rounded-xl p-6 border-2 border-primary border-opacity-10 soft-shadow">
+<div class="flex justify-between items-center mb-8">
+<h3 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary-container" style="font-variation-settings: 'FILL' 1;">hiking</span>
+                            Growth Journey
+                        </h3>
+<span class="text-secondary font-label-bold bg-secondary-container px-3 py-1 rounded-full">Level 4</span>
+</div>
+<div class="relative py-8">
+<div class="journey-line">
+<div class="journey-progress"></div>
+</div>
+<div class="flex justify-between relative z-10 px-2">
+<!-- Step 1 -->
+<div class="flex flex-col items-center gap-2">
+<div class="w-12 h-12 rounded-full bg-secondary text-white flex items-center justify-center border-4 border-white soft-shadow relative">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">check</span>
+<!-- Connector to next -->
+</div>
+<span class="font-label-bold text-xs text-on-surface-variant">Math</span>
+</div>
+<!-- Step 2 -->
+<div class="flex flex-col items-center gap-2">
+<div class="w-12 h-12 rounded-full bg-secondary text-white flex items-center justify-center border-4 border-white soft-shadow relative">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+<span class="font-label-bold text-xs text-on-surface-variant">Reading</span>
+</div>
+<!-- Step 3 (Current) -->
+<div class="flex flex-col items-center gap-2 -mt-4">
+<div class="w-16 h-16 rounded-full bg-tertiary-fixed text-on-tertiary-fixed flex items-center justify-center border-4 border-white soft-shadow animate-bounce">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<span class="font-label-bold text-xs text-primary bg-primary-container/20 px-2 py-1 rounded-full">Science</span>
+</div>
+<!-- Step 4 -->
+<div class="flex flex-col items-center gap-2">
+<div class="w-12 h-12 rounded-full bg-surface-container-high text-on-surface-variant flex items-center justify-center border-4 border-white">
+<span class="material-symbols-outlined">lock</span>
+</div>
+<span class="font-label-bold text-xs text-on-surface-variant">Art</span>
+</div>
+<!-- Egg Reward -->
+<div class="flex flex-col items-center gap-2 -mt-2">
+<div class="w-14 h-14 rounded-full bg-surface-variant flex items-center justify-center border-2 border-dashed border-outline-variant relative overflow-hidden group">
+<span class="material-symbols-outlined text-outline-variant text-3xl group-hover:hidden">egg</span>
+<span class="material-symbols-outlined text-tertiary-container text-3xl hidden group-hover:block animate-pulse">lock_open</span>
+</div>
+<span class="font-label-bold text-xs text-on-surface-variant text-center leading-tight">Mystery<br/>Mascot</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Manage Home Points Actions -->
+<section class="bg-surface-bright rounded-xl p-6 border-2 border-primary border-opacity-5">
+<h3 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-4">Quick Home Actions</h3>
+<div class="grid grid-cols-2 gap-4">
+<button class="bg-primary text-white p-4 rounded-xl flex flex-col items-center justify-center gap-2 plump-button h-24">
+<span class="material-symbols-outlined text-3xl">local_laundry_service</span>
+<span class="font-label-bold">Chores (+5)</span>
+</button>
+<button class="bg-secondary text-white p-4 rounded-xl flex flex-col items-center justify-center gap-2 plump-button h-24">
+<span class="material-symbols-outlined text-3xl">menu_book</span>
+<span class="font-label-bold">Reading (+10)</span>
+</button>
+<button class="bg-tertiary-fixed text-on-tertiary-fixed p-4 rounded-xl flex flex-col items-center justify-center gap-2 plump-button h-24 col-span-2">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">redeem</span>
+<span class="font-label-bold">Redeem Reward</span>
+</button>
+</div>
+</section>
+<!-- Recent Activity Timeline -->
+<section class="bg-surface rounded-xl p-6 border-2 border-primary border-opacity-10 soft-shadow">
+<h3 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">history</span>
+                        Recent Fun
+                    </h3>
+<div class="relative pl-4 border-l-2 border-surface-container-high space-y-6">
+<!-- Item 1 -->
+<div class="relative">
+<div class="absolute -left-[25px] top-1 w-6 h-6 rounded-full bg-primary-fixed border-2 border-white flex items-center justify-center">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+</div>
+<div class="bg-surface-container-lowest p-4 rounded-lg border border-surface-container border-opacity-50">
+<p class="font-body-md text-on-surface mb-1">Leo earned a <strong>Super Star</strong> in Math for excellent problem solving!</p>
+<span class="text-xs font-label-bold text-on-surface-variant">Today, 10:30 AM</span>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="relative">
+<div class="absolute -left-[25px] top-1 w-6 h-6 rounded-full bg-secondary-fixed border-2 border-white flex items-center justify-center">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+</div>
+<div class="bg-surface-container-lowest p-4 rounded-lg border border-surface-container border-opacity-50 flex items-start gap-3">
+<div class="bg-secondary-container w-10 h-10 rounded-full flex items-center justify-center text-secondary shrink-0">
+<span class="material-symbols-outlined">palette</span>
+</div>
+<div>
+<p class="font-body-md text-on-surface mb-1">Shared a new drawing from Art Class.</p>
+<span class="text-xs font-label-bold text-on-surface-variant">Yesterday</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</div>
+</main>
+<!-- Mobile Bottom Navigation -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full bg-surface-bright shadow-[0_-4px_16px_rgba(0,0,0,0.05)] z-50 px-4 py-2 flex justify-between items-center pb-safe">
+<a class="flex flex-col items-center gap-1 text-primary w-16" href="#">
+<div class="w-12 h-8 rounded-full bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+</div>
+<span class="font-label-bold text-[10px]">Home</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-on-surface-variant w-16" href="#">
+<div class="w-12 h-8 rounded-full flex items-center justify-center hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined">school</span>
+</div>
+<span class="font-label-bold text-[10px]">Class</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-on-surface-variant w-16 relative" href="#">
+<div class="absolute -top-6 bg-tertiary-fixed text-on-tertiary-fixed w-14 h-14 rounded-full flex items-center justify-center border-4 border-surface-bright soft-shadow">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">add</span>
+</div>
+<span class="font-label-bold text-[10px] mt-8">Record</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-on-surface-variant w-16" href="#">
+<div class="w-12 h-8 rounded-full flex items-center justify-center hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined">stars</span>
+</div>
+<span class="font-label-bold text-[10px]">Rewards</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-on-surface-variant w-16" href="#">
+<div class="w-12 h-8 rounded-full flex items-center justify-center hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined">person</span>
+</div>
+<span class="font-label-bold text-[10px]">Profile</span>
+</a>
+</nav>
+<script>
+        // Simple script to handle bottom nav safe area padding on iOS
+        if (CSS.supports('padding-bottom: env(safe-area-inset-bottom)')) {
+            document.querySelector('.pb-safe').style.paddingBottom = 'calc(8px + env(safe-area-inset-bottom))';
+        }
+    </script>
+</body></html>

@@ -1,0 +1,37 @@
+:root {
+  --hc-surface: #fbfaee;
+  --hc-surface-container-lowest: #ffffff;
+  --hc-surface-container-low: #f5f4e8;
+  --hc-surface-container: #efeee3;
+  --hc-surface-container-high: #e9e9dd;
+  --hc-surface-container-highest: #e4e3d7;
+  --hc-background: #fbfaee;
+  --hc-on-surface: #1b1c15;
+  --hc-on-surface-variant: #424752;
+  --hc-outline: #727783;
+  --hc-outline-variant: #c2c6d4;
+  --hc-primary: #004790;
+  --hc-primary-container: #1a5fb4;
+  --hc-on-primary: #ffffff;
+  --hc-secondary: #006780;
+  --hc-secondary-container: #5ed8ff;
+  --hc-tertiary: #5c4400;
+  --hc-tertiary-container: #7a5b00;
+  --hc-error: #ba1a1a;
+  --hc-error-container: #ffdad6;
+  --hc-yellow: #ffd166;
+  --hc-cyan: #4cc9f0;
+  --hc-radius-sm: 8px;
+  --hc-radius-md: 24px;
+  --hc-radius-lg: 32px;
+  --hc-radius-xl: 48px;
+  --hc-radius-full: 9999px;
+  --hc-space-xs: 4px;
+  --hc-space-sm: 12px;
+  --hc-space-md: 24px;
+  --hc-space-lg: 48px;
+  --hc-space-xl: 80px;
+  --hc-border-soft: 2px solid color-mix(in srgb, var(--hc-primary) 10%, transparent);
+  --hc-shadow-plump: 0 4px 10px rgb(0 0 0 / 10%);
+  --hc-font: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}

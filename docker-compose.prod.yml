@@ -1,0 +1,57 @@
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: ai-edu-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ai_edu
+      MYSQL_USER: ai_edu
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-ai_edu_change_me}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root_change_me}
+      TZ: Asia/Shanghai
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --innodb-buffer-pool-size=256M
+      - --max-connections=80
+    volumes:
+      - ai_edu_mysql_data:/var/lib/mysql
+    networks:
+      - ai_edu_net
+
+  api:
+    build:
+      context: ./backend
+    image: ai-edu-api:0.1.0
+    container_name: ai-edu-api
+    restart: unless-stopped
+    depends_on:
+      - mysql
+    environment:
+      MYSQL_URL: jdbc:mysql://mysql:3306/ai_edu?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai
+      MYSQL_USER: ai_edu
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-ai_edu_change_me}
+      TZ: Asia/Shanghai
+      JAVA_TOOL_OPTIONS: -Xms256m -Xmx512m -XX:+UseSerialGC
+    networks:
+      - ai_edu_net
+
+  web:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    image: ai-edu-web:0.1.0
+    container_name: ai-edu-web
+    restart: unless-stopped
+    depends_on:
+      - api
+    ports:
+      - "${WEB_PORT:-8088}:80"
+    networks:
+      - ai_edu_net
+
+volumes:
+  ai_edu_mysql_data:
+
+networks:
+  ai_edu_net:
