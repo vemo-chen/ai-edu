@@ -66,4 +66,3 @@ WEB_PORT=8088
 http://服务器IP:8088
 ```
 
-2c2g 服务器上先不要额外部署 Redis、MQ、Elasticsearch 或 SSR 服务。
